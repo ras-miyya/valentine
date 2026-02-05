@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forever Us 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffe6f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .final-box {
+      background-color: white;
+      padding: 50px 30px;
+      border-radius: 25px;
+      max-width: 650px;
+      width: 90%;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .final-box h1 {
+      color: #ff4d88;
+      font-size: 2.6rem;
+      margin-bottom: 20px;
+    }
+
+    .final-box p {
+      color: #333;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .heart {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .signature {
+      color: #ff4d88;
+      font-size: 1.2rem;
+      margin-top: 20px;
+    }
+
+    .replay-btn {
+      margin-top: 35px;
+      padding: 14px 36px;
+      background-color: #ff4d88;
+      color: white;
+      font-size: 1.05rem;
+      border-radius: 30px;
+      cursor: pointer;
+      display: inline-block;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .replay-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 35px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 600px) {
+      .final-box h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- EVERYTHING inside final-box -->
+  <div class="final-box">
+
+    <div class="heart">💖</div>
+
+    <h1>This Is Just the Beginning</h1>
+
+    <p>
+      This website may end here,  
+      but our story doesn’t.  
+      Every smile, every fight, every moment —  
+      I choose you, again and again.
+    </p>
+
+    <p>
+      Thank you for saying yes.  
+      Thank you for being mine.
+    </p>
+
+    <div class="signature">
+      Forever yours ♾️
+    </div>
+
+    <div class="replay-btn" onclick="replayStory()">
+      🔁 Replay Our Story
+    </div>
+
+  </div>
+
+  <script>
+    function replayStory() {
+      document.body.style.transition = "opacity 0.6s ease";
+      document.body.style.opacity = "0";
+
+      setTimeout(() => {
+        window.location.href = "index.html"; // page 1
+      }, 600);
+    }
+  </script>
+
+</body>
+</html>

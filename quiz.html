@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Love Quiz 💕</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #ffe6f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .quiz-box {
+      background: white;
+      padding: 45px 30px;
+      border-radius: 25px;
+      max-width: 650px;
+      width: 90%;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+    }
+
+    .question {
+      font-size: 1.2rem;
+      margin: 25px 0 15px;
+      color: #333;
+    }
+
+    .option {
+      display: block;
+      margin: 10px auto;
+      padding: 14px 25px;
+      width: 85%;
+      border-radius: 30px;
+      border: none;
+      background: #fff0f6;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .option:hover {
+      background: #ff4d88;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #ff4d88;
+      min-height: 24px;
+    }
+
+    /* 🎁 Surprise Box */
+    .surprise-box {
+      margin: 35px auto 0;
+      width: 150px;
+      height: 150px;
+      background-color: #ff4d88;
+      border-radius: 22px;
+      display: none; /* hidden initially */
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      font-size: 2.6rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .surprise-box span {
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .surprise-box:hover {
+      transform: scale(1.12) rotate(-4deg);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="quiz-box">
+    <h1>💘 Our Love Quiz 💘</h1>
+
+    <div id="quiz"></div>
+    <div class="message" id="message"></div>
+
+    <!-- 🎁 Surprise appears only after quiz completion -->
+    <div class="surprise-box" id="surpriseBox" onclick="goNext()">
+      🎁
+      <span>Open the Surprise</span>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "Where did we go for our first date after entering the relationship?",
+        options: ["Panipuri", "Mananchira", "Tution", "Gokulam Mall"],
+        answer: "Gokulam Mall"
+      },
+      {
+        q: "Which is my favourite food?",
+        options: ["Mandhi", "Shawaya", "Sign Laban", "Momos", "According to mood"],
+        answer: "According to mood"
+      },
+      {
+        q: "What was the first gift I bought for you?",
+        options: ["Panipuri", "Dairy Milk", "Frame", "Hamper"],
+        answer: "Frame"
+      }
+    ];
+let current = 0;
+
+    const quizDiv = document.getElementById("quiz");
+    const message = document.getElementById("message");
+    const surpriseBox = document.getElementById("surpriseBox");
+
+    function loadQuestion() {
+      message.innerText = "";
+      const q = questions[current];
+
+      let html = `<div class="question">${q.q}</div>`;
+      q.options.forEach(opt => {
+        html += `<button class="option" onclick="checkAnswer('${opt}')">${opt}</button>`;
+      });
+
+      quizDiv.innerHTML = html;
+    }
+
+    function checkAnswer(selected) {
+      if (selected === questions[current].answer) {
+        message.innerText = "Correct 😘 You remember everything 💖";
+        current++;
+
+        if (current < questions.length) {
+          setTimeout(loadQuestion, 900);
+        } else {
+          message.innerText = "Perfect 💕 You passed the love test!";
+          surpriseBox.style.display = "flex"; // 🎁 unlock
+        }
+              } else {
+        message.innerText = "Oops 😜 Try again… think carefully 😉";
+      }
+    }
+
+    function goNext() {
+      document.body.style.transition = "opacity 0.6s ease";
+      document.body.style.opacity = "0";
+
+      setTimeout(() => {
+        window.location.href = "page3.html";
+      }, 600);
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>

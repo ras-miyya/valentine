@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine 💗</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffe6f0; /* light pink */
+      text-align: center;
+    }
+
+    /* Page 1 */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      color: #ff4d88;
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: black;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    .no {
+      background-color: #333;
+      color: white;
+    }
+
+    .result {
+      margin-top: 25px;
+      font-size: 1.5rem;
+      color: #ff4d88;
+      display: none;
+    }
+
+    /* Scroll Section */
+    .ideas-section {
+      padding: 80px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ideas-box {
+      background-color: white;
+      width: 80%;
+      max-width: 600px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .ideas-box h2 {
+      color: #ff4d88;
+      margin-bottom: 20px;
+    }
+
+    .ideas-box ul {
+      list-style: none;
+      padding: 0;
+      color: black;
+      font-size: 1.1rem;
+      text-align: left;
+    }
+
+    .ideas-box li {
+      margin: 10px 0;
+    }
+
+    /* Next Page Button */
+    .next-btn {
+      margin: 40px 0 60px;
+    }
+
+    .next-btn a {
+      text-decoration: none;
+      background-color: #ff4d88;
+      color: white;
+      padding: 14px 35px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+
+    .next-btn a:hover {
+      background-color: #e6005c;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE 1 -->
+  <section class="hero">
+    <h1>Will you be my Valentine?</h1>
+    <p>Official invite from your love 💌</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="showYes()">Yes</button>
+      <button class="no" onmouseover="forceYes()">No</button>
+    </div>
+
+    <div class="result" id="result">💖 my love said YES 💖</div>
+  </section>
+
+  <!-- SCROLL SECTION -->
+  <section class="ideas-section">
+    <div class="ideas-box">
+      <h2>Our Virtual Date Ideas</h2>
+      <ul>
+        <li>🎬 Movie Night Together</li>
+        <li>🏖️ Beach Walk & Sunset Talk</li>
+        <li>☕ Cozy Café Date</li>
+        <li>🎨 Clay Art & Craft Date</li>
+        <li>🎮 Fun Games & Challenges</li>
+        <li>🎶 Music & Late Night Chats</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEXT PAGE -->
+  <div class="next-btn">
+    <a href="love2.html">Go to next level 💘</a>
+  </div>
+
+  <script>
+    function showYes() {
+      const result = document.getElementById("result");
+      result.style.display = "block";
+    }
+
+    function forceYes() {
+      setTimeout(() => {
+        showYes();
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>

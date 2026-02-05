@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Congratulations 💕</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #ffe6f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: white;
+      padding: 50px 30px;
+      border-radius: 25px;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: black;
+      font-size: 1.2rem;
+    }
+
+    .images {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .images img {
+      width: 180px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    /* Surprise box */
+    .surprise-box {
+      margin: 35px auto 0;
+      width: 150px;
+      height: 150px;
+      background-color: #bbb;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.6rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: all 0.35s ease;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .surprise-box span {
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* UNLOCKED state */
+    .surprise-box.unlocked {
+      background-color: #ff4d88;
+      cursor: pointer;
+      opacity: 1;
+    }
+
+    .surprise-box.unlocked:hover {
+      transform: scale(1.1) rotate(-3deg);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .emoji {
+        font-size: 3.2rem;
+      }
+      p {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="emoji">🎉💖</div>
+
+    <h1>I’m proud about your choice</h1>
+
+    <p>You just unlocked unlimited love ♾️💞</p>
+
+    <div class="images">
+      <img src="download (5).jpg" alt="Cute image 1">
+      <img src="download.jpg" alt="Cute image 2">
+    </div>
+
+    <p style="color:#ff4d88;">Now you're stuck with me forever ♾️😌</p>
+
+    <!-- Surprise box -->
+    <div class="surprise-box" id="surpriseBox">
+      🔒
+      <span>Complete Quiz</span>
+    </div>
+  </div>
+
+  <script>
+    const surpriseBox = document.getElementById("surpriseBox");
+
+    // Check quiz completion
+    const quizCompleted = localStorage.getItem("quizCompleted");
+
+    if (quizCompleted === "true") {
+      surpriseBox.classList.add("unlocked");
+      surpriseBox.innerHTML = `🎁<span>Open the Surprise</span>`;
+      surpriseBox.onclick = goNext;
+    } else {
+      // Redirect to quiz if clicked while locked
+      surpriseBox.onclick = () => {
+        window.location.href = "quiz.html";
+      };
+    }
+
+    function goNext() {
+      document.body.style.transition = "opacity 0.6s ease";
+      document.body.style.opacity = "0";
+
+      setTimeout(() => {
+        window.location.href = "page3.html";
+      }, 600);
+    }
+  </script>
+
+</body>
+</html>
